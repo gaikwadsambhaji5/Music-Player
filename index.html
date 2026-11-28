@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <title>CloudTune — Your music, anywhere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">♪</div><span>cloud<span class="brand-accent">tune</span></span></div>
+      <div class="nav-label">MENU</div>
+      <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
+      <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Your library</button>
+      <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Favorites</button>
+      <div class="sidebar-divider"></div>
+      <div class="nav-label">YOUR COLLECTION</div>
+      <div class="library-note"><span class="note-icon">☁</span><div><b>Cloud library</b><small>Powered by Google Drive</small></div></div>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Personal music space</span></div>
+    </aside>
+
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">♪</span> cloud<span class="brand-accent">tune</span></div>
+        <div class="topbar-left"><button class="round-btn" aria-label="Back">‹</button><button class="round-btn" aria-label="Forward">›</button></div>
+        <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search songs, artists, albums..." autocomplete="off" /><kbd>⌘ K</kbd></div>
+        <div class="topbar-right"><div class="drive-status"><span class="online-dot"></span> Drive library</div><div class="avatar">CT</div></div>
+      </header>
+
+      <section class="content-area">
+        <section class="hero" id="hero">
+          <div class="hero-content"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL SOUNDTRACK</div><h1>Music that<br><span>moves with you.</span></h1><p>Your collection, your mood, your moment.<br>All your music in one place.</p><button class="primary-btn" id="playAllBtn"><span>▶</span> Play your library</button></div>
+          <div class="hero-art"><div class="art-glow"></div><div class="vinyl"><div class="vinyl-lines"></div><div class="vinyl-center"><span>CT</span><small>YOUR MIX</small></div></div><div class="hero-floating"><span class="equalizer"><i></i><i></i><i></i><i></i><i></i></span><div><b>Music is on</b><small>Anywhere you go</small></div></div></div>
+        </section>
+
+        <section class="section-head"><div><div class="section-kicker">LISTEN NOW</div><h2>Recently added</h2></div><button class="text-button" id="viewAllBtn">View library <span>→</span></button></section>
+        <div class="track-grid" id="trackGrid"></div>
+
+        <section class="library-section" id="librarySection"><div class="section-head"><div><div class="section-kicker">YOUR MUSIC</div><h2>All songs <span class="count-pill" id="songCount">0</span></h2></div><div class="library-actions"><button class="small-icon-btn" id="shuffleAllBtn" title="Shuffle">⤨</button></div></section>
+        <div class="track-table"><div class="table-head"><span>#</span><span>Title</span><span>Album</span><span>Duration</span><span></span></div><div id="trackList"></div></div>
+        <div class="empty-library" id="emptyLibrary"><div class="empty-icon">♫</div><h3>Your library is waiting</h3><p>Add your Google Drive songs in <code>playlist.js</code><br>and your music will appear here.</p><button class="outline-btn" id="howToBtn">How to add songs</button></div>
+        <footer><span>Made for your music.</span><span>CloudTune <b>•</b> v1.0</span></footer>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="player-bar" id="playerBar">
+    <div class="now-playing"><div class="mini-cover" id="miniCover"><span>♪</span></div><div class="now-meta"><div class="now-title" id="nowTitle">Choose a song</div><div class="now-artist" id="nowArtist">Your music will appear here</div></div><button class="heart-btn" id="favoriteBtn" title="Favorite">♡</button></div>
+    <div class="player-center"><div class="controls"><button class="control-btn" id="shuffleBtn" title="Shuffle">⤨</button><button class="control-btn" id="prevBtn" title="Previous">⏮</button><button class="play-btn" id="playBtn" title="Play">▶</button><button class="control-btn" id="nextBtn" title="Next">⏭</button><button class="control-btn" id="repeatBtn" title="Repeat">↻</button></div><div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="1000" value="0" /><span id="duration">0:00</span></div></div>
+    <div class="player-right"><span class="volume-icon">◖</span><input id="volume" type="range" min="0" max="100" value="75" /><button class="queue-btn" id="queueBtn" title="Queue">☷</button></div>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="toast" id="toast"></div>
+  <dialog id="helpDialog"><div class="dialog-head"><div><span class="section-kicker">QUICK SETUP</span><h2>Add your songs</h2></div><button class="close-dialog" id="closeDialog">×</button></div><div class="help-content"><p><b>1.</b> Open Google Drive and set each song to <b>Anyone with the link → Viewer</b>.</p><p><b>2.</b> Copy the file ID from the share URL. It looks like this:</p><code>https://drive.google.com/file/d/FILE_ID/view</code><p><b>3.</b> Open <code>playlist.js</code> and replace the example entries with your song details:</p><pre>{
+  title: "Song name",
+  artist: "Artist name",
+  album: "Album name",
+  cover: "https://.../cover.jpg",
+  driveId: "YOUR_FILE_ID",
+  duration: "3:45"
+}</pre><p><b>4.</b> Save, upload your files to GitHub, and refresh your player website.</p><p class="help-warning">Drive streaming links may occasionally be rate-limited or blocked. If a song doesn't play, try a direct audio-hosting URL for that track.</p></div></dialog>
+  <script src="playlist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
