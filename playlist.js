@@ -1,19 +1,26 @@
 /*
-  CLOUDTUNE MUSIC LIBRARY
-  Add one object per song in the array below.
-  Google Drive sharing: Anyone with the link → Viewer.
-  driveId is the ID from the Drive sharing URL, not the full URL.
-  cover can be a public image URL. Leave it empty to use a generated cover.
-  You can also use audioUrl for a direct MP3/M4A/OGG URL instead of Drive.
-*/
+ * CLOUDTUNE MUSIC LIBRARY
+ * Google Drive folder configuration + optional manual playlist.
+ *
+ * Drive folder:
+ * https://drive.google.com/drive/folders/1H7kKE5PaQbsoZ17v2KGqIDBe05BA0SUS
+ */
+
+window.CLOUDTUNE_CONFIG = {
+  driveFolderId: "1H7kKE5PaQbsoZ17v2KGqIDBe05BA0SUS",
+  driveFolderUrl:
+    "https://drive.google.com/drive/folders/1H7kKE5PaQbsoZ17v2KGqIDBe05BA0SUS"
+};
+
+// Optional manually-added songs
 window.MUSIC_LIBRARY = [
-  // Example (replace with your own song, or delete this example):
+  // Example:
   // {
   //   title: "Song title",
   //   artist: "Artist name",
   //   album: "Album name",
-  //   cover: "https://example.com/cover.jpg",
-  //   driveId: "PASTE_GOOGLE_DRIVE_FILE_ID_HERE",
+  //   cover: "",
+  //   driveId: "GOOGLE_DRIVE_AUDIO_FILE_ID",
   //   duration: "3:45"
-  // },
+  // }
 ];
