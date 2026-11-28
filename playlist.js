@@ -8,8 +8,9 @@
 
 window.CLOUDTUNE_CONFIG = {
   driveFolderId: "1H7kKE5PaQbsoZ17v2KGqIDBe05BA0SUS",
-  driveFolderUrl:
-    "https://drive.google.com/drive/folders/1H7kKE5PaQbsoZ17v2KGqIDBe05BA0SUS"
+  driveFolderUrl: "https://drive.google.com/drive/folders/1H7kKE5PaQbsoZ17v2KGqIDBe05BA0SUS",
+  googleApiKey: "AIzaSyCn2FtxCrPAsLrDcFflAlRMVLU4zAiEJoc",
+  autoScan: true
 };
 
 // Optional manually-added songs
