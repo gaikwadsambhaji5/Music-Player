@@ -49,7 +49,7 @@
 
   function sourceUrl(t) {
     return t.audioUrl || (t.driveId
-      ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(t.driveId)}`
+      ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(t.driveId)}?alt=media&key=${encodeURIComponent(config.googleApiKey)}`
       : '');
   }
 
