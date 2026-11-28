@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +21,6 @@
       <div class="library-note"><span class="note-icon">☁</span><div><b>Cloud library</b><small>Powered by Google Drive</small></div></div>
       <div class="sidebar-bottom"><div class="online-dot"></div><span>Personal music space</span></div>
     </aside>
-
 
     <main class="main-content">
       <header class="topbar">
@@ -47,23 +47,42 @@
     </main>
   </div>
 
-
   <div class="player-bar" id="playerBar">
     <div class="now-playing"><div class="mini-cover" id="miniCover"><span>♪</span></div><div class="now-meta"><div class="now-title" id="nowTitle">Choose a song</div><div class="now-artist" id="nowArtist">Your music will appear here</div></div><button class="heart-btn" id="favoriteBtn" title="Favorite">♡</button></div>
     <div class="player-center"><div class="controls"><button class="control-btn" id="shuffleBtn" title="Shuffle">⤨</button><button class="control-btn" id="prevBtn" title="Previous">⏮</button><button class="play-btn" id="playBtn" title="Play">▶</button><button class="control-btn" id="nextBtn" title="Next">⏭</button><button class="control-btn" id="repeatBtn" title="Repeat">↻</button></div><div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="1000" value="0" /><span id="duration">0:00</span></div></div>
     <div class="player-right"><span class="volume-icon">◖</span><input id="volume" type="range" min="0" max="100" value="75" /><button class="queue-btn" id="queueBtn" title="Queue">☷</button></div>
   </div>
+
   <audio id="audio" preload="metadata"></audio>
   <div class="toast" id="toast"></div>
-  <dialog id="helpDialog"><div class="dialog-head"><div><span class="section-kicker">QUICK SETUP</span><h2>Add your songs</h2></div><button class="close-dialog" id="closeDialog">×</button></div><div class="help-content"><p><b>1.</b> Open Google Drive and set each song to <b>Anyone with the link → Viewer</b>.</p><p><b>2.</b> Copy the file ID from the share URL. It looks like this:</p><code>https://drive.google.com/file/d/FILE_ID/view</code><p><b>3.</b> Open <code>playlist.js</code> and replace the example entries with your song details:</p><pre>{
+
+  <dialog id="helpDialog">
+    <div class="dialog-head"><div><span class="section-kicker">QUICK SETUP</span><h2>Add your songs</h2></div><button class="close-dialog" id="closeDialog">×</button></div>
+    <div class="help-content">
+      <p><b>1.</b> Open Google Drive and set each song to <b>Anyone with the link → Viewer</b>.</p>
+      <p><b>2.</b> Copy the file ID from the share URL. It looks like this:</p>
+      <code>https://drive.google.com/file/d/FILE_ID/view</code>
+      <p><b>3.</b> Open <code>playlist.js</code> and replace the example entries with your song details:</p>
+      <pre>{
   title: "Song name",
   artist: "Artist name",
   album: "Album name",
   cover: "https://.../cover.jpg",
   driveId: "YOUR_FILE_ID",
   duration: "3:45"
-}</pre><p><b>4.</b> Save, upload your files to GitHub, and refresh your player website.</p><p class="help-warning">Drive streaming links may occasionally be rate-limited or blocked. If a song doesn't play, try a direct audio-hosting URL for that track.</p></div></dialog>
+}</pre>
+      <p><b>4.</b> Save, upload your files to GitHub, and refresh your player website.</p>
+      <p class="help-warning">Drive streaming links may occasionally be rate-limited or blocked. If a song doesn't play, try a direct audio-hosting URL for that track.</p>
+    </div>
+  </dialog>
+
+  <!-- CloudTune configuration -->
   <script src="playlist.js"></script>
+
+  <!-- Audio metadata parser: tags, artist, album, duration and artwork -->
+  <script src="https://cdn.jsdelivr.net/npm/music-metadata-browser-bundled@2.2.6-fixed5/dist/bundle.min.js"></script>
+
+  <!-- CloudTune player -->
   <script src="app.js"></script>
 </body>
 </html>
